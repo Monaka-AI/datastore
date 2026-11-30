@@ -28,3 +28,12 @@
 |---|-------|-------------|---------|
 | 8 | modern_KPM_bigbird | 鎌倉説話・BCCWJ書籍（PB）・CHJ収録の明六雑誌（明治期）で学習したモデル。 | Apache License 2.0 |
 | 9 | modern_kamrakura_PB_modern_bigbird | `modern_KPM_bigbird` と同じデータで学習した初期のお試しリリース。 | Apache License 2.0 |
+
+## 係り受け解析 models
+
+[cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking) をベースに学習した文節単位の係り受け解析モデルです（`ChunkDep` モデル、attention による単語プーリング、UD の依存関係ラベル、最大長 512）。
+
+| # | Model | 説明 | License |
+|---|-------|-------------|---------|
+| 1 | dep_bccwj_bert_attn | UD_Japanese-BCCWJ で学習したモデル。`sd_0`〜`sd_2` は同じ分割で乱数シードを変えて学習した3モデル。 | Apache License 2.0 |
+| 2 | dep_genji_bccwj_attn | 源氏物語の UD データと BCCWJ を合わせて学習した古典語向けモデル。`cv_0`〜`cv_2`（3分割交差検定）を含む。 | Apache License 2.0 |

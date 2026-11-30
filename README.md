@@ -28,3 +28,12 @@ Models with `cv_0` / `cv_1` / `cv_2` (or `_0` / `_1` / `_2`) are the three folds
 |---|-------|-------------|---------|
 | 8 | modern_KPM_bigbird | Trained on Kamakura setsuwa, BCCWJ books (PB) and CHJ Meiroku-zasshi (Meiji period). | Apache License 2.0 |
 | 9 | modern_kamrakura_PB_modern_bigbird | Earlier sample release trained on the same data as `modern_KPM_bigbird`. | Apache License 2.0 |
+
+## Dependency parsing models
+
+Bunsetsu-based dependency parsers (`ChunkDep` model) trained from [cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking) with attention word pooling and UD dependency relation labels (max length 512).
+
+| # | Model | Description | License |
+|---|-------|-------------|---------|
+| 1 | dep_bccwj_bert_attn | Trained on UD_Japanese-BCCWJ. `sd_0`–`sd_2` are three models trained on the same split with different random seeds. | Apache License 2.0 |
+| 2 | dep_genji_bccwj_attn | Trained on The Tale of Genji (UD) together with BCCWJ, for Classical Japanese. Contains `cv_0`–`cv_2` (3-fold cross-validation). | Apache License 2.0 |
