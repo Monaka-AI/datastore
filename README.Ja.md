@@ -40,3 +40,18 @@
 |---|-------|-------------|---------|
 | 1 | dep_bccwj_bert_attn | UD_Japanese-BCCWJ で学習したモデル。`sd_0`〜`sd_2` は同じ分割で乱数シードを変えて学習した3モデル。 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | 2 | dep_genji_bccwj_attn | 源氏物語の UD データと BCCWJ を合わせて学習した古典語向けモデル。`cv_0`〜`cv_2`（3分割交差検定）を含む。 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+## ONNX (int8) models
+
+上記のモデルを、Monaka の ONNX Runtime による推論（`pip install "monaka[onnx]"`）向けに変換した CPU 用のモデルです。
+元のモデルのアンサンブルの全モデルを1つの `model.onnx` にまとめ、int8 に量子化しています（MatMul の重みの動的量子化）。
+`monaka export-onnx ... --int8` で作成したもので、元のモデルと同じようにモデル名で指定できます:
+`monaka parse bccwj_core_bigbird_onnx_int8 今日はいい天気ですね --dep-model dep_bccwj_bert_attn_onnx_int8`。
+現代語の50文で比べた結果は、係り先1か所（318中317が一致）を除いて元のモデルと同じでした。
+
+各 ONNX モデルは元のモデルを変換したもので、元のモデルと同じライセンスで公開します。
+
+| # | Model | 元のモデル | License |
+|---|-------|-----------|---------|
+| 1 | bccwj_core_bigbird_onnx_int8 | bccwj_core_bigbird_cv{0,1,2}（3つの fold のアンサンブル） | 元のモデルと同じ（現在は Apache License 2.0） |
+| 2 | dep_bccwj_bert_attn_onnx_int8 | dep_bccwj_bert_attn（`sd_0`〜`sd_2` のアンサンブル） | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)（元モデルから継承。上記を参照） |

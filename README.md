@@ -40,3 +40,18 @@ The base model is distributed under the [Creative Commons Attribution-ShareAlike
 |---|-------|-------------|---------|
 | 1 | dep_bccwj_bert_attn | Trained on UD_Japanese-BCCWJ. `sd_0`–`sd_2` are three models trained on the same split with different random seeds. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | 2 | dep_genji_bccwj_attn | Trained on The Tale of Genji (UD) together with BCCWJ, for Classical Japanese. Contains `cv_0`–`cv_2` (3-fold cross-validation). | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+## ONNX (int8) models
+
+CPU-oriented versions of the models above, for Monaka's ONNX Runtime backend (`pip install "monaka[onnx]"`).
+Each archive contains all members of the source ensemble in a single `model.onnx`, quantized to int8 (dynamic quantization of MatMul weights).
+They were created with `monaka export-onnx ... --int8`, and can be used by name in the same way as the source models:
+`monaka parse bccwj_core_bigbird_onnx_int8 今日はいい天気ですね --dep-model dep_bccwj_bert_attn_onnx_int8`.
+On 50 contemporary Japanese sentences, the results were identical to the source models except for one dependency head (317 of 318).
+
+Each ONNX model is a converted form of its source model and is distributed under the same license as the source model.
+
+| # | Model | Source model | License |
+|---|-------|--------------|---------|
+| 1 | bccwj_core_bigbird_onnx_int8 | bccwj_core_bigbird_cv{0,1,2} (ensemble of the three folds) | Same as the source model (currently Apache License 2.0) |
+| 2 | dep_bccwj_bert_attn_onnx_int8 | dep_bccwj_bert_attn (ensemble of `sd_0`–`sd_2`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (inherited from the base model, see above) |
