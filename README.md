@@ -31,9 +31,12 @@ Models with `cv_0` / `cv_1` / `cv_2` (or `_0` / `_1` / `_2`) are the three folds
 
 ## Dependency parsing models
 
-Bunsetsu-based dependency parsers (`ChunkDep` model) trained from [cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking) with attention word pooling and UD dependency relation labels (max length 512).
+Bunsetsu-based dependency parsers (`ChunkDep` model) with attention word pooling and UD dependency relation labels (max length 512).
+
+**Base model:** [cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking) (BERT base Japanese, whole word masking, by Tohoku University).
+The base model is distributed under the [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/) license. Because the models below are fine-tuned from it, they inherit the ShareAlike terms and are released under CC BY-SA 3.0 as well.
 
 | # | Model | Description | License |
 |---|-------|-------------|---------|
-| 1 | dep_bccwj_bert_attn | Trained on UD_Japanese-BCCWJ. `sd_0`–`sd_2` are three models trained on the same split with different random seeds. | Apache License 2.0 |
-| 2 | dep_genji_bccwj_attn | Trained on The Tale of Genji (UD) together with BCCWJ, for Classical Japanese. Contains `cv_0`–`cv_2` (3-fold cross-validation). | Apache License 2.0 |
+| 1 | dep_bccwj_bert_attn | Trained on UD_Japanese-BCCWJ. `sd_0`–`sd_2` are three models trained on the same split with different random seeds. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 2 | dep_genji_bccwj_attn | Trained on The Tale of Genji (UD) together with BCCWJ, for Classical Japanese. Contains `cv_0`–`cv_2` (3-fold cross-validation). | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |

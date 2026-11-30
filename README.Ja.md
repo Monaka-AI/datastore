@@ -31,9 +31,12 @@
 
 ## 係り受け解析 models
 
-[cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking) をベースに学習した文節単位の係り受け解析モデルです（`ChunkDep` モデル、attention による単語プーリング、UD の依存関係ラベル、最大長 512）。
+文節単位の係り受け解析モデルです（`ChunkDep` モデル、attention による単語プーリング、UD の依存関係ラベル、最大長 512）。
+
+**元モデル:** [cl-tohoku/bert-base-japanese-whole-word-masking](https://huggingface.co/cl-tohoku/bert-base-japanese-whole-word-masking)（東北大学による日本語 BERT base、whole word masking 版）。
+元モデルは [クリエイティブ・コモンズ 表示-継承 3.0（CC BY-SA 3.0）](https://creativecommons.org/licenses/by-sa/3.0/deed.ja) で配布されています。以下のモデルはこれをファインチューニングしたものなので、継承条項に従い同じく CC BY-SA 3.0 で公開します。
 
 | # | Model | 説明 | License |
 |---|-------|-------------|---------|
-| 1 | dep_bccwj_bert_attn | UD_Japanese-BCCWJ で学習したモデル。`sd_0`〜`sd_2` は同じ分割で乱数シードを変えて学習した3モデル。 | Apache License 2.0 |
-| 2 | dep_genji_bccwj_attn | 源氏物語の UD データと BCCWJ を合わせて学習した古典語向けモデル。`cv_0`〜`cv_2`（3分割交差検定）を含む。 | Apache License 2.0 |
+| 1 | dep_bccwj_bert_attn | UD_Japanese-BCCWJ で学習したモデル。`sd_0`〜`sd_2` は同じ分割で乱数シードを変えて学習した3モデル。 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 2 | dep_genji_bccwj_attn | 源氏物語の UD データと BCCWJ を合わせて学習した古典語向けモデル。`cv_0`〜`cv_2`（3分割交差検定）を含む。 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
