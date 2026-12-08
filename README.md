@@ -1,6 +1,6 @@
 # Monaka AI Model Repository
 
-> **License notice (temporary):** All models in this repository are currently released for **non-commercial use only**, under Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA). This is a temporary measure and the license may be changed in the future. For commercial use, please contact Monaka AI.
+> **License notice (temporary):** All models in this repository are currently released for **non-commercial use only**, under Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA). This is a temporary measure and the license may be changed in the future.
 
 ## Bunsetsu, LUW models
 
